@@ -58,6 +58,65 @@ export const researchStatement = {
 
 export const projects = [
   {
+    id: 'CASE-008',
+    name: 'VoxGuard',
+    category: 'AISEC',
+    tagline: 'AI Voice Agent Security & Runtime Compliance Platform',
+    period: 'Dec 2026',
+    status: 'LATEST',
+    severity: 'CRITICAL',
+    github: 'https://github.com/abhinav260506/Vox-Guard-AI-Voice-Agent-Security-Runtime-Compliance-Framework.',
+    demo: 'https://github.com/abhinav260506/Vox-Guard-AI-Voice-Agent-Security-Runtime-Compliance-Framework.#readme',
+    stack: ['FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'faster-whisper', 'Docker'],
+    summary:
+      'A runtime security layer for autonomous voice agents that screens every caller turn and agent reply for prompt injection, jailbreaks, social engineering and PII leakage, then returns a deterministic, auditable ALLOW / REDACT / BLOCK decision.',
+    chain: ['Voice / Text Turn', 'Spoken PII Redaction', 'Detection Pipeline', 'Fusion & Policy', 'SOC Dashboard'],
+    attacks: ['Prompt injection & jailbreaks', 'System-prompt extraction', 'Social engineering & auth bypass', 'PII exfiltration (incl. spoken)'],
+    points: [
+      'Built a fail-closed FastAPI runtime that checks every voice-agent turn through a normaliser → rules → TF-IDF classifier → semantic → session-context → fusion pipeline.',
+      'Redacts PII before storage, including numbers, cards and e-mails said in words ("nine eight seven six…", "john dot smith at example dot com"), with voice clips transcribed via faster-whisper.',
+      'Enforces tested invariants: agent isolation (no BOLA), session quarantine, an append-only hash-chained audit log, and a 10-page React SOC console for analysts.',
+    ],
+    metric: { value: '0.955', label: 'Held-out F1 score' },
+    brief: {
+      problem: {
+        title: 'Unmonitored Voice Agents at Call-Center Scale',
+        scenario:
+          'Autonomous voice agents handle around 100,000 calls a day, while manual review sees only a sliver of that traffic. A caller can talk an agent into revealing its instructions, skipping identity verification or reading out sensitive data, and spoken PII slips past text-only filters. Every decision must stay deterministic and auditable: a model must never authorise an action on its own.',
+        challenges: [
+          'Obfuscated attacks: confusables, zero-width characters, leetspeak and base64 payloads',
+          'PII spoken in words that regex-based redaction misses after speech-to-text',
+          'Slow multi-turn social engineering that no single message reveals',
+        ],
+      },
+      solution: {
+        title: 'Deterministic Detection, Fail-Closed Policy & SOC Visibility',
+        architecture: [
+          {
+            step: '1. Ingest & Redact',
+            text: 'Agents post each turn with their own API key. Voice clips are transcribed with faster-whisper, and PII (including spoken forms) is redacted before anything is stored.',
+          },
+          {
+            step: '2. Layered Detection & Fusion',
+            text: 'Normalisation, ID-tagged rules, a TF-IDF logistic-regression classifier and semantic similarity are fused by weighted maximum. Agent replies are checked against their own rule set to stop leaks and verification bypass.',
+          },
+          {
+            step: '3. Respond & Audit',
+            text: 'Decisions are ALLOW, REDACT or BLOCK. Critical or repeated blocks quarantine the session, open an incident and fire an HMAC-signed webhook, all recorded in an append-only audit log.',
+          },
+        ],
+      },
+      impact: {
+        title: 'Measured Benchmarks & Guarantees',
+        metrics: [
+          'Held-out test: 0.921 precision · 0.991 recall · 0.955 F1',
+          '455 / 540 attacks blocked vs only 2 / 560 benign messages blocked',
+          'Fail-closed by design: detector failure or Redis outage refuses the message',
+        ],
+      },
+    },
+  },
+  {
     id: 'CASE-001',
     name: 'OSINT-Threat Intelligence',
     category: 'OFFSEC',
